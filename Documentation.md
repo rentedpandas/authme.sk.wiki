@@ -4,9 +4,9 @@ __What is AuthMe.sk?__
 AuthMe.sk is a script for your Minecraft servers. Simple and easy to use, two-factor authentication can be enabled by with a quick configuration.
 ## How to Install
 AuthMe.sk requires __three__ dependencies. Without them, the script cannot function properly or at all. The download links to them can be found on the script's SpigotMC page.
-- Skript 2.2 (dev versions might work, later versions have not been tested)
+- Skript v2.2 (dev versions might work, later versions have not been tested)
 - skLib (use the latest version)
-- skUtilities 0.9.2 (this is the latest version)
+- skUtilities v0.9.2 (this is the latest version, v0.9.0 and v0.9.1 seem to work fine.)
 ## Permissions
 __authme.2fa__: Enables 2FA for a player, if the configuration setting is true.
 
@@ -40,9 +40,19 @@ In addition, by enabling 2FA, server staff have the protection of in case of una
 > AuthMe » Saving secret...
   
 > AuthMe » A secret has been successfully generated!
-  
+
+***
+
+__In v2.1dev2 and earlier:__
+
 > AuthMe » Please enter your secret into your two-factor authentication app: (a bunch of letters and numbers)
-  
+
+__In v2.1dev3:__
+
+> AuthMe » Click here to copy to URL.
+
+***
+
 > AuthMe » Please execute the command /2fa (key) now to finish setting up 2FA.
   
 > AuthMe » If you are encountering problems while setting up 2FA, please contact a server administrator.
@@ -55,7 +65,7 @@ In addition, by enabling 2FA, server staff have the protection of in case of una
     * Name: Website of the server
     * Issuer: Name of the server
     * Secret: The client secret, which is the bunch of letters and numbers, __double-checked__ for typos
-    * Time-based OTP (one-time password) is suggested.
+    * Time-based OTP (one-time password) is __mandatory__. (Counter-based OTP does not work.)
     
 7. After the credentials are inputted into the app, OTPs will be generated at a specific time interval (depending on the authenticator). To check whether the secret was properly entered, the player should execute the command /2fa (key), the key being the OTP.
 8. A message appears if 2FA was successfully set up:
@@ -77,6 +87,10 @@ OPs have the ability to reset a player's 2FA when needed. This can be done by ex
 * If a player uses a resource pack, it can be difficult to distinguish the letters and numbers in the generated client secret. A future update would include generating a QR code with the client secret, or implementing a JSON that copies the text.
   * A temporary solution is to disable the resource pack when setting up 2FA or using a resource pack with a legible font to type in the secret.
   * In v2.1dev2, QR was attempted to be included, but resulted in an unstable release. Will __NOT__ be added to Github.
+  * This has been resolved (?) with JSON in v2.1dev3. The resolution is to turn the secret into a URL and get rid of the "http://" part when pasting.
+* New json.sk embedded in the authmedev2_3.sk (thank you Rezz!) spits out a WARN which can be **disregarded**.
+
+> `[00:00:00 WARN]: [Skript] Possible name conflict of variables {m::%loop-index%} and {m::*} (there might be more conflicts). (authmedev2_3.sk, line 124: set {_m::%loop-index%} to "\"""# """')`
 ## Questions?
 Please refer all questions to the script's discussion page on SpigotMC.
 
