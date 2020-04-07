@@ -3,10 +3,11 @@ __What is AuthMe.sk?__
 
 AuthMe.sk is a script for your Minecraft servers. Simple and easy to use, two-factor authentication can be enabled by with a quick configuration.
 ## How to Install
-AuthMe.sk requires __three__ dependencies. Without them, the script cannot function properly or at all. The download links to them can be found on the script's SpigotMC page.
+AuthMe.sk requires __FOUR__ dependencies. Without them, the script cannot function properly or at all. The download links to them can be found on the script's SpigotMC page.
 - Skript v2.2 (dev versions might work, later versions have not been tested)
 - skLib (use the latest version)
 - skUtilities v0.9.2 (this is the latest version, v0.9.0 and v0.9.1 seem to work fine.)
+- skQuery-lime 4.1.1 (this is so that check for updates can work; will not break the script.)
 ## Permissions
 __authme.2fa__: Enables 2FA for a player, if the configuration setting is true.
 
