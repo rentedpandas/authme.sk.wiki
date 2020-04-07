@@ -11,6 +11,13 @@ AuthMe.sk requires __three__ dependencies. Without them, the script cannot funct
 __authme.2fa__: Enables 2FA for a player, if the configuration setting is true.
 
 __OP__: (no permission node) Allows OPs to reset a player's 2FA
+## Commands
+### v2.0
+/2fa (key): Used to set up 2FA and authenticate future sessions
+
+/2fareset: Reset a player's 2FA (OP usage only)
+### v2.1dev1
+/2faoverride: Override a player's set 2FA, if necessary (OP usage only)
 ## Getting Started
 Ensure that authme.sk is loaded properly in the Plugins/Skript/scripts folder. A message should appear in the console that authme.sk has been successfully loaded.
 
@@ -69,6 +76,7 @@ OPs have the ability to reset a player's 2FA when needed. This can be done by ex
 * When 2FA is enabled, on the next login, a player will be blinded and slowed for an infinite amount of time until their session is authenticated. Players with access to the creative inventory can remove these effects by drinking a bucket of milk; however, commands and chat will still be disabled.
 * If a player uses a resource pack, it can be difficult to distinguish the letters and numbers in the generated client secret. A future update would include generating a QR code with the client secret, or implementing a JSON that copies the text.
   * A temporary solution is to disable the resource pack when setting up 2FA or using a resource pack with a legible font to type in the secret.
+  * In v2.1dev2, QR was attempted to be included, but resulted in an unstable release. Will __NOT__ be added to Github.
 ## Questions?
 Please refer all questions to the script's discussion page on SpigotMC.
 
